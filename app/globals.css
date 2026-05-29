@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #f1ecdf;
+  color: #1f3d2e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.mc-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 22px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 15px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.2s, background 0.15s, color 0.15s;
+  text-decoration: none;
+}
+.mc-cta:hover {
+  transform: translateY(-1px);
+}
+.mc-cta:active {
+  transform: translateY(0);
+}
+.mc-cta-primary {
+  color: #fff;
+}
+.mc-cta-secondary {
+  background: transparent;
+}
+
+.mc-link:hover {
+  text-decoration: underline;
+}
+.mc-row-hover:hover {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+.mc-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.mc-reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mc-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  animation: mcPulse 1.6s ease-in-out infinite;
+}
+@keyframes mcPulse {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+.mc-fade-up {
+  animation: mcFadeUp 0.6s ease both;
+}
+@keyframes mcFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mc-input:focus {
+  outline: none;
+}
